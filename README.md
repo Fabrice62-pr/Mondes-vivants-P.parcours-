@@ -1,5 +1,7 @@
 # GUICHET : la banque solide qui tombe parce qu'on la croit perdue
 
+> **Vidéo de démonstration d'un scénario :** https://drive.google.com/file/d/1RdlLd8Xet6egqGIKsTHvSJsM4BOTxhBf/view?usp=sharing
+
 Simulation multi-agents d'une **ruée bancaire autoréalisatrice** (*bank run*) dans la vallée fictive de **Brévanne**. Une population hybride (agents LLM gratuits de deux tailles, Système 1 local et agents à règles) échange des événements via **Apache Kafka**, s'appuie sur une mémoire **RAG (PostgreSQL + pgvector)**, et est visualisée en 3D dans **Godot** ainsi que sur un **tableau de bord d'audit de l'IA**.
 
 **Navigation rapide :** [Documents & Rapport](#documents-du-rendu) · [Architecture & Stockages](#architecture-globale-et-stockages) · [Modèle de temps](#modèle-de-temps-hybride-synchrone--asynchrone) · [Choix techniques & Mesures](#justification-des-principaux-choix-techniques) · [Contrat d'événements](#contrat-dévénements-topics-et-schémas) · [Corpus fictif](#corpus-fictif-de-la-vallée-de-brévanne) · [Run rejouable sans LLM](#rejouer-le-run-enregistré-sans-appel-llm-ni-clé-api) · [Installation & Lancement](#installation-sur-une-autre-machine)
