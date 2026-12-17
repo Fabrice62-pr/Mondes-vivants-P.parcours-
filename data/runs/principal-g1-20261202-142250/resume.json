@@ -1,0 +1,119 @@
+{
+  "etiquette": null,
+  "mode": "hybride",
+  "echeance_s": 3.0,
+  "interrompu": false,
+  "fin": "J6 lundi 13:15",
+  "t_fin": 7515,
+  "defaut": true,
+  "t_defaut": 7275,
+  "defaut_libelle": "J6 lundi 09:15",
+  "solvable": true,
+  "part_retiree": 0.15,
+  "retraits": 8,
+  "deposants_perdants": 41,
+  "perte_totale": 762365.0,
+  "garanti_total": 0.0,
+  "file_max": 0,
+  "icc_max": 0.2941,
+  "emergence": false,
+  "t_emergence": null,
+  "conversations": 176,
+  "communiques": 1,
+  "evenements": 4042,
+  "par_type": {
+    "agent.moved": 829,
+    "article.published": 1,
+    "belief.updated": 744,
+    "caisse.defaulted": 1,
+    "caisse.updated": 9,
+    "clock.tick": 501,
+    "communique.published": 1,
+    "conversation.held": 176,
+    "counter.exchanged": 1,
+    "decision.made": 212,
+    "incident.raised": 13,
+    "indicator.computed": 511,
+    "llm.called": 234,
+    "memory.written": 265,
+    "queue.changed": 33,
+    "run.ended": 1,
+    "run.started": 1,
+    "state.snapshot": 501,
+    "withdrawal.served": 8
+  },
+  "rejets_dlq": 0,
+  "llm": {
+    "appels": 234,
+    "ok": 89,
+    "echecs": 145,
+    "tokens_entree": 77155,
+    "tokens_sortie": 11550,
+    "par_modele": {
+      "gemma-31b": {
+        "appels": 4,
+        "ok": 2,
+        "echecs": 2,
+        "tokens_entree": 1230,
+        "tokens_sortie": 287,
+        "latence_ms_moyenne": 46612
+      },
+      "gpt-oss-120b": {
+        "appels": 16,
+        "ok": 16,
+        "echecs": 0,
+        "tokens_entree": 15289,
+        "tokens_sortie": 2161,
+        "latence_ms_moyenne": 1024
+      },
+      "gpt-oss-20b": {
+        "appels": 28,
+        "ok": 28,
+        "echecs": 0,
+        "tokens_entree": 25130,
+        "tokens_sortie": 2926,
+        "latence_ms_moyenne": 655
+      },
+      "ministral-8b": {
+        "appels": 186,
+        "ok": 43,
+        "echecs": 143,
+        "tokens_entree": 35506,
+        "tokens_sortie": 6176,
+        "latence_ms_moyenne": 933
+      }
+    },
+    "decisions_llm": 85,
+    "voies": {
+      "dans_le_pas": 0,
+      "en_retard": 85
+    },
+    "replis": 12,
+    "incidents": 13,
+    "systeme1": {
+      "moteur": "nli",
+      "confiance_min": 0.85,
+      "evaluations": 213,
+      "decide_seul": 115,
+      "escalades": {
+        "retrait": 93,
+        "ambigu": 4
+      },
+      "reportees": 1,
+      "verdicts_llm": {
+        "retrait_confirme": 3,
+        "retrait_infirme": 77,
+        "ambigu_retirer": 0,
+        "ambigu_non": 3
+      }
+    }
+  },
+  "rag": {
+    "souvenirs": 265,
+    "rappels": 102,
+    "violations_c6": 0
+  },
+  "run_id": "principal-g1-20261202-142250",
+  "graine": 1,
+  "duree_reelle_s": 2286.81
+}

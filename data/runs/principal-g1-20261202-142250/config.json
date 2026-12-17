@@ -1,0 +1,267 @@
+{
+  "nom": "principal",
+  "graine": 1,
+  "hybride": {
+    "echeance_s": 3.0,
+    "rythme_s": 0.5
+  },
+  "horloge": {
+    "pas_min": 15,
+    "debut": {
+      "jour": "mercredi",
+      "heure": "08:00"
+    },
+    "duree_jours": 7,
+    "article": {
+      "jour": 3,
+      "heure": "07:30"
+    },
+    "agences": {
+      "jours": [
+        "lundi",
+        "mardi",
+        "mercredi",
+        "jeudi",
+        "vendredi",
+        "samedi"
+      ],
+      "ouverture": "09:00",
+      "fermeture": "17:00"
+    }
+  },
+  "population": {
+    "deposants": 45,
+    "part_regles": 0.25,
+    "part_connectes": 0.2,
+    "repartition_petits": {
+      "ministral-8b": 0.6,
+      "gpt-oss-20b": 0.15,
+      "qwen2.5-7b-local": 0.25
+    }
+  },
+  "profils": {
+    "connecte": {
+      "depot": [
+        5000,
+        25000
+      ],
+      "seuil": [
+        0.42,
+        0.55
+      ],
+      "loyaute": 0.25,
+      "confiance": 0.5,
+      "sociabilite": [
+        0.6,
+        1.0
+      ]
+    },
+    "fidele": {
+      "part": 0.25,
+      "depot": [
+        3000,
+        30000
+      ],
+      "seuil": [
+        0.7,
+        0.85
+      ],
+      "loyaute": 0.8,
+      "confiance": 0.85,
+      "sociabilite": [
+        0.2,
+        0.7
+      ]
+    },
+    "commercant": {
+      "part": 0.2,
+      "depot": [
+        15000,
+        50000
+      ],
+      "seuil": [
+        0.5,
+        0.62
+      ],
+      "loyaute": 0.5,
+      "confiance": 0.65,
+      "sociabilite": [
+        0.5,
+        0.9
+      ]
+    },
+    "prudent": {
+      "depot": [
+        2000,
+        20000
+      ],
+      "seuil": [
+        0.52,
+        0.68
+      ],
+      "loyaute": 0.45,
+      "confiance": 0.6,
+      "sociabilite": [
+        0.1,
+        0.6
+      ]
+    }
+  },
+  "personnages_principaux": [
+    {
+      "id": "boulangere",
+      "nom": "La boulangère",
+      "role": "deposant",
+      "modele": "gpt-oss-120b",
+      "depot": 48000,
+      "traits": {
+        "seuil": 0.5,
+        "loyaute": 0.55,
+        "confiance": 0.65,
+        "sociabilite": 0.8,
+        "connecte": false
+      },
+      "quartier": "q_bourg",
+      "lieu_travail": "boulangerie",
+      "justification": "gère seule la trésorerie de son commerce, entièrement déposée à la Caisse",
+      "persona": "Tu tiens la boulangerie du bourg. Toute la trésorerie de ton commerce est déposée à la Caisse : sans elle, tu ne peux plus payer ta farine ni ton apprentie. Au comptoir, tu entends toutes les conversations du village."
+    },
+    {
+      "id": "retraite",
+      "nom": "Le retraité",
+      "role": "deposant",
+      "modele": "gpt-oss-120b",
+      "depot": 60000,
+      "traits": {
+        "seuil": 0.92,
+        "loyaute": 0.95,
+        "confiance": 0.9,
+        "sociabilite": 0.5,
+        "connecte": false
+      },
+      "quartier": "q_bourg",
+      "justification": "quarante ans d'expérience comme client de la Caisse",
+      "persona": "Tu es retraité et client de la Caisse depuis quarante ans. Tu as connu ses fondateurs et tu as déjà vu passer des rumeurs qui ne se sont jamais vérifiées. Ton épargne est toute ta retraite."
+    },
+    {
+      "id": "entrepreneur",
+      "nom": "L'entrepreneur",
+      "role": "deposant",
+      "modele": "gpt-oss-120b",
+      "depot": 26000,
+      "traits": {
+        "seuil": 0.45,
+        "loyaute": 0.2,
+        "confiance": 0.45,
+        "sociabilite": 0.7,
+        "connecte": true
+      },
+      "quartier": "q_est",
+      "justification": "gère la trésorerie d'une entreprise et suit l'actualité économique",
+      "persona": "Tu diriges un atelier de la zone artisanale. Tu suis l'actualité économique en ligne, et la trésorerie de ton entreprise doit payer tes six salariés à la fin du mois."
+    },
+    {
+      "id": "employe",
+      "nom": "L'employé d'agence",
+      "role": "employe",
+      "modele": "gpt-oss-120b",
+      "justification": "rôle institutionnel ; informe les clients au guichet et voit les retraits s'accumuler",
+      "persona": "Tu travailles au guichet depuis douze ans. Tu connais les clients par leur nom et tu tiens à leur confiance, mais tu dois aussi respecter les consignes de la direction."
+    },
+    {
+      "id": "direction",
+      "nom": "La direction",
+      "role": "direction",
+      "modele": "gemma-31b",
+      "justification": "rôle institutionnel ; décide des communiqués et des mesures (plafond, fermeture)",
+      "persona": "Tu diriges la Caisse. Tu décides des communiqués. Tu sais qu'une panique peut faire tomber une banque solide, et qu'un communiqué maladroit peut l'aggraver."
+    }
+  ],
+  "caisse": {
+    "ratio_reserves": 0.15,
+    "ratio_fonds_propres": 0.08,
+    "pertes_reelles": 0.0
+  },
+  "rumeur": {
+    "force": 0.65
+  },
+  "leviers": {
+    "garantie": false,
+    "plafond_garantie": 20000,
+    "plafond_retrait": 1.0,
+    "consigne_employe": "silence",
+    "direction_autonome": true
+  },
+  "llm": {
+    "actif": true,
+    "budget_appels": 4000,
+    "delai_max_s": 30,
+    "essais": 2,
+    "max_simultanes": 6,
+    "attente_quota_max_s": 120,
+    "temperature": 0.7,
+    "intervalle_decision_min": 60,
+    "seuil_reflexion": 0.1
+  },
+  "systeme1": {
+    "moteur": "nli",
+    "confiance_min": 0.85,
+    "marge": 0.1,
+    "modele_nli": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "notes_nli": 5,
+    "modele_appris": "data/modeles/systeme1-appris"
+  },
+  "rag": {
+    "actif": true,
+    "modele_plongement": "intfloat/multilingual-e5-small",
+    "k_souvenirs": 4,
+    "k_documents": 2,
+    "demi_vie_h": 24,
+    "max_reflexions": 1
+  },
+  "guichet": {
+    "service_min": 5,
+    "arret_apres_defaut_h": 4
+  },
+  "routine": {
+    "lever": "07:00",
+    "coucher": "21:00",
+    "sorties_min_par_jour": 0.5,
+    "sorties_max_par_jour": 3.0,
+    "duree_sortie_min": [
+      30,
+      120
+    ],
+    "vitesse_m_par_min": 70,
+    "pause_dejeuner_employe": "12:00"
+  },
+  "regles": {
+    "visibilite_file_m": 50,
+    "file_saturee": 8,
+    "apprentissage_file": [
+      0.3,
+      0.03
+    ],
+    "ambiance_poids": 0.15,
+    "conversation_attraction": 0.35,
+    "conversation_estime": 0.12,
+    "conversation_intervalle_min": 60,
+    "oubli_peur_par_pas": 0.002,
+    "oubli_estime_par_pas": 0.003,
+    "question_guichet": 0.3,
+    "employe_elude_si_silence": 0.8,
+    "seuil_fuite_employe": 0.08,
+    "direction_controles": [
+      "08:00",
+      "14:00"
+    ],
+    "direction_seuil_file": 10,
+    "direction_seuil_retraits": 0.1,
+    "direction_delai_min_h": 24
+  },
+  "scenario": [],
+  "article": {
+    "titre": "Un gros emprunteur de la Caisse en difficulté ?",
+    "texte": "Selon nos informations, un important emprunteur de la Caisse Coopérative de Brévanne connaîtrait de sérieuses difficultés financières."
+  }
+}

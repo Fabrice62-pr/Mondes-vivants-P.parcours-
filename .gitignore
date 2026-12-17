@@ -11,7 +11,12 @@ guichet/.godot/
 guichet/export_presets.cfg
 
 # Données produites par les runs (historique, index RAG)
-data/
+# Exception : un run LLM complet enregistré, rejouable sans appel LLM et analysable dans le tableau de bord.
+data/*
+!data/runs/
+data/runs/*
+!data/runs/principal-g1-20261202-142250/
+!data/runs/principal-g1-20261202-142250/**
 
 # Tests
 .pytest_cache/

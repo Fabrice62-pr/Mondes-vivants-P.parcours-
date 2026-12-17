@@ -1,0 +1,113 @@
+@startuml cas_utilisation
+' Diagramme des cas d'utilisation de GUICHET (simulation d'un bank run à Brévanne).
+' Rendu : extension PlantUML de PyCharm, IntelliJ ou VS Code (aperçu), ou java -jar plantuml.jar ce fichier.
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F4F7FC
+  BorderColor #2F5FC4
+}
+
+actor "Expérimentateur" as EXP
+actor "Analyste" as ANA
+actor "Développeur" as DEV
+actor "Fournisseurs LLM\n(Groq, Mistral, Google,\nOllama local)" as LLM <<système>>
+
+rectangle "GUICHET" {
+
+  package "Piloter une simulation (Godot + bridge)" {
+    usecase "Lancer un run" as UC_LANCER
+    usecase "Configurer le run\n(scénario, déposants, graine,\nrythme, LLM, échéance)" as UC_CONFIG
+    usecase "Lancer une série de runs\n(graines, étiquette)" as UC_SERIE
+    usecase "Arrêter le run" as UC_ARRETER
+    usecase "Mettre en pause /\nchanger la vitesse" as UC_PAUSE
+    usecase "Actionner un levier\n(garantie, plafond de retrait,\ncommuniqué, agence, consigne,\nrumeur, pertes réelles)" as UC_LEVIER
+    usecase "Rejouer un run enregistré" as UC_REJEU
+  }
+
+  package "Observer la simulation (Godot)" {
+    usecase "Visualiser la vallée\nen direct" as UC_VOIR
+    usecase "Suivre les indicateurs\n(ICC, basculement,\nréserves, coût LLM)" as UC_INDIC
+    usecase "Inspecter un habitant" as UC_INSPECTER
+    usecase "Expliquer une variation\nde l'ICC" as UC_EXPL_ICC
+    usecase "Comparer les runs passés" as UC_COMPARER
+  }
+
+  package "Simuler (moteur)" {
+    usecase "Exécuter la simulation" as UC_EXEC
+    usecase "Faire décider les agents" as UC_DECIDER
+    usecase "Trier avec le Système 1" as UC_S1
+    usecase "Rappeler la mémoire (RAG)" as UC_RAG
+    usecase "Interroger un LLM" as UC_APPEL
+    usecase "Décider par la règle\n(repli)" as UC_REPLI
+    usecase "Calculer les indicateurs" as UC_CALC
+    usecase "Archiver le run" as UC_ARCHIVER
+  }
+
+  package "Analyser l'IA (tableau de bord)" {
+    usecase "Suivre les décisions\nen direct" as UC_DIRECT
+    usecase "Explorer l'historique\ndes runs" as UC_HISTO
+    usecase "Évaluer la confiance\n(les 7 questions)" as UC_CONFIANCE
+    usecase "Consulter l'histoire\nd'une décision" as UC_FICHE
+    usecase "Interroger l'archive\nen SQL" as UC_SQL
+  }
+
+  package "Maintenir (outils)" {
+    usecase "Vérifier les contrats\nd'événements" as UC_CONTRATS
+    usecase "Vérifier les clés\net les modèles LLM" as UC_CLES
+    usecase "Entraîner le\nSystème 1 appris" as UC_ENTRAINER
+    usecase "Lancer les tests" as UC_TESTS
+  }
+}
+
+' --- Expérimentateur
+EXP --> UC_LANCER
+EXP --> UC_SERIE
+EXP --> UC_ARRETER
+EXP --> UC_PAUSE
+EXP --> UC_LEVIER
+EXP --> UC_REJEU
+EXP --> UC_VOIR
+EXP --> UC_INDIC
+EXP --> UC_INSPECTER
+EXP --> UC_COMPARER
+
+' --- Analyste
+ANA --> UC_DIRECT
+ANA --> UC_HISTO
+ANA --> UC_SQL
+
+' --- Développeur
+DEV --> UC_CONTRATS
+DEV --> UC_CLES
+DEV --> UC_ENTRAINER
+DEV --> UC_TESTS
+
+' --- Systèmes externes
+UC_APPEL --> LLM
+UC_CLES --> LLM
+
+' --- Inclusions (toujours) et extensions (sous condition)
+UC_LANCER ..> UC_CONFIG : <<include>>
+UC_LANCER ..> UC_EXEC : <<include>>
+UC_SERIE ..> UC_EXEC : <<include>>
+UC_EXEC ..> UC_DECIDER : <<include>>
+UC_EXEC ..> UC_CALC : <<include>>
+UC_EXEC ..> UC_ARCHIVER : <<include>>
+UC_DECIDER ..> UC_APPEL : <<include>>
+UC_RAG ..> UC_DECIDER : <<extend>>\n[mémoire (RAG) activée]
+UC_S1 ..> UC_DECIDER : <<extend>>\n[Système 1 activé]
+UC_REPLI ..> UC_APPEL : <<extend>>\n[deux échecs du LLM]
+UC_DIRECT ..> UC_CONFIANCE : <<include>>
+UC_HISTO ..> UC_CONFIANCE : <<include>>
+UC_FICHE ..> UC_CONFIANCE : <<extend>>
+UC_EXPL_ICC ..> UC_INDIC : <<extend>>
+
+note right of UC_DECIDER
+  Pour un agent LLM. Un agent à règles
+  décide sans appel ni mémoire.
+end note
+
+@enduml
