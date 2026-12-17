@@ -1,0 +1,132 @@
+<svg viewBox="0 0 760 284" width="760" height="284" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif">
+  <defs>
+    <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+    <marker id="rg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="ro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Fond blanc lisible en mode clair et sombre sur GitHub -->
+  <rect x="0" y="0" width="760" height="284" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 5 couches -->
+  <rect x="12" y="12" width="736" height="44" rx="5" fill="#f0f5fa" stroke="#cbd5e1"/>
+  <text x="20" y="27" font-size="8.2" font-weight="700" fill="#1e3a5f">1. PRÉSENTATION</text>
+  <text x="20" y="39" font-size="7.2" fill="#64748b">Zéro calcul métier</text>
+
+  <rect x="12" y="62" width="736" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="20" y="77" font-size="8.2" font-weight="700" fill="#1e3a5f">2. SERVICES</text>
+  <text x="20" y="89" font-size="7.2" fill="#64748b">Relais, audit, rejeu</text>
+
+  <rect x="12" y="112" width="736" height="36" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="20" y="127" font-size="8.2" font-weight="700" fill="#1e40af">3. TRANSPORT</text>
+  <text x="20" y="138" font-size="7.2" fill="#3b82f6">Docker KRaft</text>
+
+  <rect x="12" y="154" width="736" height="58" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="20" y="170" font-size="8.2" font-weight="700" fill="#1e3a5f">4. SIMULATION</text>
+  <text x="20" y="182" font-size="7.2" fill="#64748b">Source de vérité</text>
+  <text x="20" y="193" font-size="7.2" fill="#64748b">(1 processus Python)</text>
+
+  <rect x="12" y="218" width="736" height="56" rx="5" fill="#f0f5fa" stroke="#cbd5e1"/>
+  <text x="20" y="233" font-size="8.2" font-weight="700" fill="#1e3a5f">5. STOCKAGE &amp; IA</text>
+  <text x="20" y="245" font-size="7.2" fill="#64748b">Bases, fichiers,</text>
+  <text x="20" y="256" font-size="7.2" fill="#64748b">API &amp; Ollama PC 2</text>
+
+  <!-- Couche 1 -->
+  <rect x="140" y="19" width="168" height="30" rx="4" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="224" y="32" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1e3a5f">Godot 4.7.2 (vue 3D)</text>
+  <text x="224" y="43" text-anchor="middle" font-size="7.1" fill="#475569">scène, inspection, leviers, A*</text>
+
+  <rect x="338" y="19" width="182" height="30" rx="4" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="429" y="32" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1e3a5f">Navigateur Web (Audit IA)</text>
+  <text x="429" y="43" text-anchor="middle" font-size="7.1" fill="#475569">7 questions, Chart.js, fiches</text>
+
+  <rect x="550" y="19" width="184" height="30" rx="4" fill="#ffffff" stroke="#64748b"/>
+  <text x="642" y="32" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">CLI / Swagger / Kafka UI</text>
+  <text x="642" y="43" text-anchor="middle" font-size="7.1" fill="#475569">runs, SQL, :8765/docs, :8080</text>
+
+  <!-- Couche 2 -->
+  <rect x="140" y="69" width="144" height="30" rx="4" fill="#ffffff" stroke="#2d5a8e" stroke-width="1.2"/>
+  <text x="212" y="82" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Bridge FastAPI (:8765)</text>
+  <text x="212" y="93" text-anchor="middle" font-size="7" fill="#475569">/ws, Pydantic strict, sous-proc.</text>
+
+  <rect x="296" y="69" width="144" height="30" rx="4" fill="#ffffff" stroke="#2d5a8e" stroke-width="1.2"/>
+  <text x="368" y="82" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Tableau de bord (:8770)</text>
+  <text x="368" y="93" text-anchor="middle" font-size="7" fill="#475569">DuckDB RAM + Parquet (SQL)</text>
+
+  <rect x="452" y="69" width="134" height="30" rx="4" fill="#ffffff" stroke="#2d5a8e"/>
+  <text x="519" y="82" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Indicateurs</text>
+  <text x="519" y="93" text-anchor="middle" font-size="7" fill="#475569">icc_flux, icc_2h, retard_ms</text>
+
+  <rect x="598" y="69" width="136" height="30" rx="4" fill="#ffffff" stroke="#2d5a8e"/>
+  <text x="666" y="82" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Archiveur &amp; Rejeu</text>
+  <text x="666" y="93" text-anchor="middle" font-size="7" fill="#475569">Parquet, Reconstitution</text>
+
+  <!-- Couche 3 -->
+  <rect x="140" y="117" width="594" height="26" rx="4" fill="#1e3a5f"/>
+  <text x="437" y="129" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffffff">Apache Kafka 3.9.0 (localhost:9092) — 8 topics</text>
+  <text x="437" y="139" text-anchor="middle" font-size="6.9" fill="#dbeafe">guichet.events · state (compacté) · commands · llm.responses · indicators · incidents · dlq (30 j) · llm.requests (provisionné)</text>
+
+  <!-- Couche 4 -->
+  <rect x="140" y="164" width="160" height="40" rx="4" fill="#e8eff7" stroke="#1e3a5f" stroke-width="1.3"/>
+  <text x="220" y="178" text-anchor="middle" font-size="8.3" font-weight="700" fill="#1e3a5f">Moteur Python (engine/)</text>
+  <text x="220" y="189" text-anchor="middle" font-size="7" fill="#334155">horloge 15 min, caisse, monde,</text>
+  <text x="220" y="199" text-anchor="middle" font-size="7" fill="#334155">agents, Bus JSON Schema</text>
+
+  <rect x="316" y="164" width="128" height="40" rx="4" fill="#ffffff" stroke="#2d5a8e"/>
+  <text x="380" y="178" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Système 1 (local)</text>
+  <text x="380" y="189" text-anchor="middle" font-size="7" fill="#475569">mDeBERTa-v3 NLI</text>
+  <text x="380" y="199" text-anchor="middle" font-size="7" fill="#475569">PyTorch / CUDA (PC 1)</text>
+
+  <rect x="460" y="164" width="128" height="40" rx="4" fill="#ffffff" stroke="#2d5a8e"/>
+  <text x="524" y="178" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Passerelle LLM (lib)</text>
+  <text x="524" y="189" text-anchor="middle" font-size="7" fill="#475569">max 6 threads, quotas,</text>
+  <text x="524" y="199" text-anchor="middle" font-size="7" fill="#475569">validation JSON, repli</text>
+
+  <rect x="604" y="164" width="130" height="40" rx="4" fill="#ffffff" stroke="#2d5a8e"/>
+  <text x="669" y="178" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Mémoire &amp; RAG (lib)</text>
+  <text x="669" y="189" text-anchor="middle" font-size="7" fill="#475569">e5-small (384D, GPU),</text>
+  <text x="669" y="199" text-anchor="middle" font-size="7" fill="#475569">filtre temporel C6</text>
+
+  <!-- Couche 5 -->
+  <rect x="140" y="226" width="166" height="40" rx="4" fill="#ffffff" stroke="#475569"/>
+  <text x="223" y="240" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">Fichiers runs &amp; DuckDB</text>
+  <text x="223" y="251" text-anchor="middle" font-size="6.9" fill="#475569">events.jsonl, etats.jsonl, dlq.jsonl</text>
+  <text x="223" y="261" text-anchor="middle" font-size="6.9" fill="#475569">13 Parquet + archive.duckdb</text>
+
+  <rect x="320" y="226" width="144" height="40" rx="4" fill="#ffffff" stroke="#475569"/>
+  <text x="392" y="240" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">API Cloud gratuites</text>
+  <text x="392" y="251" text-anchor="middle" font-size="6.9" fill="#475569">Groq (120b, 20b)</text>
+  <text x="392" y="261" text-anchor="middle" font-size="6.9" fill="#475569">Mistral (8b) · Google (31b)</text>
+
+  <rect x="476" y="226" width="116" height="40" rx="4" fill="#fffbeb" stroke="#b45309"/>
+  <text x="534" y="240" text-anchor="middle" font-size="8.1" font-weight="700" fill="#92400e">PC 2 — Ollama</text>
+  <text x="534" y="251" text-anchor="middle" font-size="6.9" fill="#78350f">Qwen2.5 7B (:11434)</text>
+  <text x="534" y="261" text-anchor="middle" font-size="6.9" fill="#78350f">réseau privé Tailscale</text>
+
+  <rect x="604" y="226" width="130" height="40" rx="4" fill="#ffffff" stroke="#475569"/>
+  <text x="669" y="240" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e3a5f">PostgreSQL + pgvector</text>
+  <text x="669" y="251" text-anchor="middle" font-size="6.9" fill="#475569">Docker (127.0.0.1:5433)</text>
+  <text x="669" y="261" text-anchor="middle" font-size="6.9" fill="#475569">corpus (22) + souvenirs</text>
+
+  <!-- Flèches -->
+  <line x1="212" y1="49" x2="212" y2="68" stroke="#1e3a5f" stroke-width="1.15" marker-start="url(#ra)" marker-end="url(#ra)"/>
+  <line x1="390" y1="49" x2="390" y2="68" stroke="#1e3a5f" stroke-width="1.15" marker-start="url(#ra)" marker-end="url(#ra)"/>
+  <line x1="212" y1="99" x2="212" y2="116" stroke="#475569" stroke-width="1.15" marker-start="url(#rg)" marker-end="url(#rg)"/>
+  <line x1="368" y1="116" x2="368" y2="100" stroke="#475569" stroke-width="1.15" marker-end="url(#rg)"/>
+  <line x1="519" y1="99" x2="519" y2="116" stroke="#475569" stroke-width="1.15" marker-start="url(#rg)" marker-end="url(#rg)"/>
+  <line x1="666" y1="99" x2="666" y2="116" stroke="#475569" stroke-width="1.15" marker-start="url(#rg)" marker-end="url(#rg)"/>
+  <line x1="220" y1="163" x2="220" y2="144" stroke="#1e3a5f" stroke-width="1.2" marker-start="url(#ra)" marker-end="url(#ra)"/>
+  <path d="M 300 179 L 315 179" fill="none" stroke="#1e3a5f" stroke-width="1.05" marker-end="url(#ra)"/>
+  <path d="M 280 164 L 280 158 L 524 158 L 524 163" fill="none" stroke="#1e3a5f" stroke-width="1" marker-end="url(#ra)"/>
+  <path d="M 524 158 L 669 158 L 669 163" fill="none" stroke="#1e3a5f" stroke-width="1" marker-end="url(#ra)"/>
+  <line x1="220" y1="204" x2="220" y2="225" stroke="#475569" stroke-width="1.05" marker-end="url(#rg)"/>
+  <line x1="494" y1="204" x2="420" y2="225" stroke="#475569" stroke-width="1.05" marker-start="url(#rg)" marker-end="url(#rg)"/>
+  <line x1="542" y1="204" x2="536" y2="225" stroke="#b45309" stroke-width="1.05" marker-start="url(#ro)" marker-end="url(#ro)"/>
+  <line x1="669" y1="204" x2="669" y2="225" stroke="#475569" stroke-width="1.05" marker-start="url(#rg)" marker-end="url(#rg)"/>
+</svg>

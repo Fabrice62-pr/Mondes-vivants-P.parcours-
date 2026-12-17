@@ -1,0 +1,45 @@
+<svg viewBox="0 0 760 164" width="760" height="164" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif">
+  <defs>
+    <marker id="r3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="164" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="14" y="12" width="354" height="22" rx="4" fill="#1e3a5f"/>
+  <text x="191" y="26" text-anchor="middle" font-size="8.3" font-weight="700" fill="#ffffff">Pas N : t_sim = 4320 (15 min simulées)</text>
+  <rect x="380" y="12" width="366" height="22" rx="4" fill="#2d5a8e"/>
+  <text x="563" y="26" text-anchor="middle" font-size="8.3" font-weight="700" fill="#ffffff">Pas N+1 : t_sim = 4335 (+15 min simulées)</text>
+
+  <line x1="374" y1="36" x2="374" y2="154" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="308" y="38" width="132" height="16" rx="3" fill="#ffe4e6" stroke="#be123c" stroke-width="0.9"/>
+  <text x="374" y="49" text-anchor="middle" font-size="7.4" font-weight="700" fill="#9f1239">Échéance : +echeance_s (3 s)</text>
+
+  <text x="18" y="72" font-size="8.1" font-weight="700" fill="#065f46">Voie synchrone</text>
+  <text x="18" y="83" font-size="7.1" fill="#475569">réponse &lt; 3 s</text>
+  <rect x="132" y="60" width="126" height="24" rx="4" fill="#ecfdf5" stroke="#047857"/>
+  <text x="195" y="71" text-anchor="middle" font-size="7.3" font-weight="700" fill="#065f46">Appel LLM (thread)</text>
+  <text x="195" y="80" text-anchor="middle" font-size="6.7" fill="#065f46">ex. ministral-8b (1,7 s)</text>
+  <line x1="258" y1="72" x2="278" y2="72" stroke="#047857" stroke-width="1.2" marker-end="url(#r3)"/>
+  <rect x="280" y="60" width="85" height="24" rx="4" fill="#dcfce7" stroke="#047857"/>
+  <text x="322" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#166534">dans_le_pas</text>
+  <text x="322" y="80" text-anchor="middle" font-size="6.6" fill="#166534">t_sim = t_ctx = 4320</text>
+
+  <text x="18" y="108" font-size="8.1" font-weight="700" fill="#92400e">Voie asynchrone</text>
+  <text x="18" y="119" font-size="7.1" fill="#475569">réponse &gt; 3 s</text>
+  <rect x="132" y="96" width="330" height="24" rx="4" fill="#fffbeb" stroke="#b45309"/>
+  <text x="297" y="107" text-anchor="middle" font-size="7.3" font-weight="700" fill="#92400e">Requête en vol (non bloquante après l'échéance)</text>
+  <text x="297" y="116" text-anchor="middle" font-size="6.7" fill="#78350f">récupérée au pas suivant par _recevoir_reflexions()</text>
+  <line x1="462" y1="108" x2="482" y2="108" stroke="#b45309" stroke-width="1.2" marker-end="url(#r3)"/>
+  <rect x="484" y="96" width="260" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="614" y="107" text-anchor="middle" font-size="7.2" font-weight="700" fill="#92400e">en_retard : t_sim = 4335, t_sim_contexte = 4320</text>
+  <text x="614" y="116" text-anchor="middle" font-size="6.6" fill="#78350f">(ignorée si l'agent a changé d'état entre-temps ; coût conservé)</text>
+
+  <text x="18" y="143" font-size="8.1" font-weight="700" fill="#9f1239">Échec / quota</text>
+  <rect x="132" y="131" width="222" height="21" rx="4" fill="#fff1f2" stroke="#be123c"/>
+  <text x="243" y="144.5" text-anchor="middle" font-size="7.2" fill="#9f1239">2 essais sur le même modèle (jamais un autre)</text>
+  <line x1="354" y1="141.5" x2="386" y2="141.5" stroke="#be123c" stroke-width="1.2" marker-end="url(#r3)"/>
+  <rect x="388" y="131" width="356" height="21" rx="4" fill="#ffe4e6" stroke="#be123c"/>
+  <text x="566" y="144.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#9f1239">incident.raised + repli sur Système 1 (ou R-seuil) → simulation continue</text>
+</svg>
